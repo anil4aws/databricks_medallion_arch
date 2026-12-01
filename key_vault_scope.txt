@@ -1,0 +1,19 @@
+Create the Keys 
+-------------------
+
+Check the Key Vault in Azure
+-------------------------------------
+Settings > Access configuration: set Permission model to Vault access policy. Key Vault-backed scopes don't work with Azure RBAC, and new vaults use RBAC by default.
+        [If RBAC then assing Key vault contributor/user to managed identity then use databricks access identifier ]
+Settings > Networking: if the firewall is on, tick Allow trusted Microsoft services to bypass this firewall.
+Your access: your account needs Contributor or Owner on the vault.
+Settings > Properties: copy the Vault URI (e.g. https://kv-pi-edp-dev.vault.azure.net/) 
+and the Resource ID (/subscriptions/.../resourceGroups/.../providers/Microsoft.KeyVault/vaults/kv-dev).
+
+
+Create the scope in Databricks
+-------------------------
+In the same browser where you're logged in to the workspace, open https://<your-workspace-url>#secrets/createScope.
+Use your workspace's address in place of <your-workspace-url>, e.g. abx.j089.azuredatabricks.net.
+The address is case-sensitive: the S in createScope must be a capital.
+The page isn't in any menu, so you have to type the address.
