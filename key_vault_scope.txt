@@ -17,3 +17,57 @@ In the same browser where you're logged in to the workspace, open https://<your-
 Use your workspace's address in place of <your-workspace-url>, e.g. abx.j089.azuredatabricks.net.
 The address is case-sensitive: the S in createScope must be a capital.
 The page isn't in any menu, so you have to type the address.
+
+
+KEY VAULT GRANULARITY 
+--------------------------------
+Criteria          | Option A                         | Option B
+                  | One vault per environment        | One vault per source system
+------------------|----------------------------------|--------------------------------
+Example           | kv-scope-dev                     | kv-scope-dev-wondersoft
+                  |                                  | kv-scope-dev-sapecc
+------------------|----------------------------------|--------------------------------
+Secrets           | wondersoft-username              | Each vault holds its respective
+                  | wondersoft-password              | source system credentials
+                  | sapecc-jdbc-user                 |
+                  | sapecc-jdbc-password             |
+------------------|----------------------------------|--------------------------------
+Isolation         | Logical isolation through        | Physical vault separation with
+                  | secret naming conventions        | independent access controls
+------------------|----------------------------------|--------------------------------
+Access Control    | Anyone with scope READ access    | Access restricted to respective
+                  | can read all secrets in the vault| source system scopes
+------------------|----------------------------------|--------------------------------
+Setup Effort      | One vault and one scope          | One vault and one scope per
+                  | per environment                  | source system per environment
+------------------|----------------------------------|--------------------------------
+Maintenance       | Low operational overhead         | High operational overhead
+------------------|----------------------------------|--------------------------------
+Security Risk     | Larger blast radius if access    | Limited blast radius if access
+                  | is compromised                   | is properly isolated
+------------------|----------------------------------|--------------------------------
+Source Onboarding | Add source-specific secrets      | Provision a new vault, scope
+                  | to the existing vault            | and access permissions
+------------------|----------------------------------|--------------------------------
+Scalability       | Simple and easy to manage        | Increased infrastructure and
+                  |                                  | access management complexity
+------------------|----------------------------------|--------------------------------
+Best Suited For   | Centralized data platform team   | Independent source ownership,
+                  | managing all ingestion pipelines | restricted access or compliance
+                  |                                  | requirements
+------------------|----------------------------------|--------------------------------
+Recommendation    | Default approach for EDP         | Exception-based approach for
+                  | with a common security boundary  | sources requiring isolation
+------------------|----------------------------------|--------------------------------
+
+
+COMMAND 
+----------
+databricks secrets create-scope kv-scope-dev --json '{
+  "scope": "kv-scope-dev",
+  "scope_backend_type": "AZURE_KEYVAULT",
+  "backend_azure_keyvault": {
+    "resource_id": "/subscriptions/dasdasj6b/resourceGroups/rg-dev/providers/Microsoft.KeyVault/vaults/kv-dev",
+    "dns_name": "https://kv-dev.vault.azure.net/"
+  }
+}'
