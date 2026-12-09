@@ -1,0 +1,9 @@
+
+Job : Schedule, order of steps, alerts, retries
+
+Task : One step in the job. A pipeline task runs one pipeline update.
+bronze, silver_gold
+
+Pipeline : The SDP engine that refreshes its tables
+
+Tables / flows : The boxes in the pipeline graph
